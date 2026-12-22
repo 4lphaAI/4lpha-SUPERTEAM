@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 
 const R = MOBILE_RELEASE;
 const SIZE = formatSize(R.sizeBytes);
-const REPO_APP = "https://github.com/4lphaAI/4lpha-SOL/tree/main/mobile";
+const REPO_APP = "https://github.com/4lphaAI/4lpha-SUPERTEAM/tree/main/mobile";
 const COINGECKO = "https://www.coingecko.com";
 
 type Shot = { src: string; alt: string; width: number; height: number };

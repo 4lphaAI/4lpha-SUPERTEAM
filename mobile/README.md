@@ -2,8 +2,7 @@
 
 A native Android app for trading perpetual futures on [Phoenix](https://phoenix.trade), the Solana perps exchange, from your own wallet. It shows live Phoenix markets next to CoinGecko spot prices. You can trade with your wallet through Mobile Wallet Adapter, try everything in Demo Mode with virtual USDC, browse 4lpha's trading agents and ask Sigma, the 4lpha copilot. Your wallet owns your Phoenix account the whole time: 4lpha never holds funds and never asks for a seed phrase.
 
-- **APK:** [download `4lpha_app.apk`](https://github.com/4lphaAI/4lpha-SOL/releases/download/v1.0.3/4lpha_app.apk) from the [v1.0.3 release](https://github.com/4lphaAI/4lpha-SOL/releases/tag/v1.0.3) (version 1.0.3, arm64-v8a and x86_64, so it runs on Seeker, other Android phones and the x86_64 emulator; Android 7 or newer)
-- **Demo video (3 min):** `<video link>`
+- **APK:** [download `4lpha_app.apk`](https://github.com/4lphaAI/4lpha-SUPERTEAM/releases/download/v1.0.3/4lpha_app.apk) from the [v1.0.3 release](https://github.com/4lphaAI/4lpha-SUPERTEAM/releases/tag/v1.0.3) (version 1.0.3, arm64-v8a and x86_64, so it runs on Seeker, other Android phones and the x86_64 emulator; Android 7 or newer)
 - **Website:** https://sol.4lpha.tech (the web app the phone talks to)
 
 <table>
@@ -21,7 +20,7 @@ A native Android app for trading perpetual futures on [Phoenix](https://phoenix.
 ## What the app does
 
 - **Markets.** The 20 most traded Phoenix perpetuals with live mark price, 24-hour change, funding and its next settlement, order book and candles. For SOL, BTC, ETH and HYPE the app adds the CoinGecko spot price, a spot line on the chart and the basis (Phoenix mark against spot, in basis points).
-- **Trade from your wallet.** Sign in with your Solana wallet, set up your Phoenix account, deposit USDC, then place market or limit orders and close positions. 4lpha's server builds every Phoenix transaction from the ticket. The phone checks it, and your wallet signs it through Mobile Wallet Adapter. Nothing is sent without your signature. <!-- operator: add "and withdraw" once the first live withdrawal from the phone has passed -->
+- **Trade from your wallet.** Sign in with your Solana wallet, set up your Phoenix account, deposit USDC, then place market or limit orders and close positions. 4lpha's server builds every Phoenix transaction from the ticket. The phone checks it, and your wallet signs it through Mobile Wallet Adapter. Nothing is sent without your signature.
 - **Demo Mode.** A demo account with 1,000 virtual USDC on live Phoenix prices: orders, limit orders, closes, cancels and agents, with a banner on every screen. No wallet and no funds needed.
 - **Agents.** Arbitrage (funding carry), Grid, Smart Switch and Futures DCA, each with backtest results labelled as history, plus a read-only view of agents other people are running. Hire one with 10 to 20 USDC from your own Phoenix account: the wallet signs the start transaction that lets a per-user agent key trade but never withdraw (an Arbitrage agent also asks the wallet to sign its swaps between USDC and spot), and Stop and withdraw returns the USDC and the permission to the wallet.
 - **Sigma.** Ask about a market or a strategy, or type an order in plain words ("long $100 SOL at 5x, stop at 55"). The AI only maps words to fields. 4lpha's server computes size, entry, liquidation, fees and the loss at the stop. "Review order" fills in the ticket, and nothing is placed from the chat.
@@ -32,7 +31,7 @@ A native Android app for trading perpetual futures on [Phoenix](https://phoenix.
 1. Install the APK on a Seeker, an Android phone or an x86_64 emulator.
 2. **Without a wallet:** on the Trade tab, tap Long and choose "Try demo". Or open Assets, tap the wallet chip and switch on Demo mode. You can place an order, close it, and start, stop and withdraw an agent with virtual USDC.
 3. **Wallet flow:** tap Connect wallet. Mobile Wallet Adapter opens your wallet: [Fake Wallet](https://github.com/solana-mobile/mock-mwa-wallet) on an emulator, or Seed Vault Wallet, Solflare or Phantom on a phone. Approve the connection and the Sign In With Solana message, which moves no funds. The app then reads your Phoenix account. The first trading action asks the wallet once more, to sign 4lpha's server sign-in message (also no funds). A new wallet has no Phoenix account yet, so Assets shows "No Phoenix account yet" with a setup button. Demo Mode stays one tap away under the wallet chip (Account, Demo mode).
-4. Phoenix runs on Solana mainnet only (it has no devnet), so a real order needs a wallet holding USDC on mainnet. The demo video shows a real order signed through Mobile Wallet Adapter.
+4. Phoenix runs on Solana mainnet only (it has no devnet), so a real order needs a wallet holding USDC on mainnet.
 
 ## How Solana Mobile is used
 
@@ -54,7 +53,7 @@ A native Android app for trading perpetual futures on [Phoenix](https://phoenix.
 
 - Trading happens on Phoenix perpetuals on Solana mainnet, in the user's own Phoenix trader account, which the wallet owns.
 - Every real action from the phone is a Solana transaction or message signed by the user's wallet through Mobile Wallet Adapter.
-- 4lpha's agents (started on the web) trade through Phoenix's on-chain delegation (`DelegateTrader`): a per-user agent key can trade the account but cannot withdraw, and the owner can revoke it at any time.
+- 4lpha's agents (started on the web or in this app) trade through Phoenix's on-chain delegation (`DelegateTrader`): a per-user agent key can trade the account but cannot withdraw, and the owner can revoke it at any time.
 
 ## Build from source
 

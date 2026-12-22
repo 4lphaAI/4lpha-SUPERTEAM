@@ -172,6 +172,21 @@ flowchart TB
 - **Web:** Next.js 16 and React 19. Wallets connect through Wallet Standard (`@wallet-standard/react`) with `@solana/kit`. The browser reaches the plane only through a same-origin proxy route.
 - **Market data:** mark price, candles, funding and order books come from the Phoenix public API, with no key needed. CoinGecko on-chain pool candles provide the spot context line.
 
+### From decision to confirmed order
+
+Every agent strategy sends its Phoenix orders through the same executor. One step becomes at most one transaction.
+
+1. **Read and decide.** The agent's worker reads the account, open orders, fills and prices. Strategy code, not a language model, picks the next action. If a required read fails, it waits and tries again.
+2. **Check.** The executor first settles any earlier transaction of this agent. It then checks that the agent is allowed to act and still holds the trading permission. The kill switch blocks new risk but still allows exits. A price that is too old is refused.
+3. **Build and simulate.** Code builds the Phoenix instructions and simulates the transaction. If the simulation fails, nothing is signed or sent. The simulation also sets the compute limit, and the priority fee is capped.
+4. **Record, then sign.** The attempt is written to the execution journal in Postgres. The signer decodes the transaction again and checks it against the recorded intent, the agent's limits and a daily fee budget. The Privy agent key signs, and 4lpha's fee payer co-signs.
+5. **Send.** The signature is saved before the send, so a crash can be settled from the chain. The executor submits the transaction once, through a standard Solana RPC call (Helius).
+6. **Settle.** The executor polls until the transaction is confirmed, failed or expired. If the result is still unknown, the agent sends nothing new until it is settled. This prevents duplicate orders.
+
+Code: [`src/workers/`](src/workers) (decide), [`src/executor/executor.ts`](src/executor/executor.ts) (check, build, record, send), [`src/signer/privy/signer.ts`](src/signer/privy/signer.ts) (sign), [`src/chain/sender.ts`](src/chain/sender.ts) (settle).
+
+Orders you place by hand on the Trade screen take the owner path instead: your wallet signs each one.
+
 ### Repository layout
 
 ```
@@ -190,6 +205,8 @@ packages/phoenix-manual/  Phoenix builders and checks for owner-signed orders,
 scripts/                  hosted agent workers and their supervisor (dry unless --live)
 data/                     stored price history behind the Grid and Futures DCA distributions
 ```
+
+Some code comments cite files under `docs/`. Those are internal design notes and are not part of this repository.
 
 ## Running locally
 

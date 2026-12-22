@@ -1,7 +1,7 @@
 // The agent executor (docs/specs/executor.md v0.1). One step for one agent becomes at most one transaction:
 // build, simulate, journal, sign (the signer re-checks everything), mark `sending` with the signature, send once,
 // wait, settle from the chain. It decides no size, price or stop level; callers give them and the signer's intent
-// check is the last gate. Not wired to main.ts, a route or a worker yet.
+// check is the last gate. The strategy workers call it; main.ts and the HTTP routes do not.
 import type { Instruction } from '@solana/kit';
 import type { Market } from '../domain/markets.ts';
 import { parseScaled } from '../lib/decimal.ts';
